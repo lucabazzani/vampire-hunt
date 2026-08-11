@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Vampire Hunt - Retro Gothic Canvas Shell
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Cinzel:wght@700&display=swap");
+
+:root {
+  --screen-width: 256px;
+  --screen-height: 144px;
+  --display-width: min(1024px, 94vw);
+  --bg: #050208;
+  --cabinet: #110916;
+  --cabinet-light: #23122d;
+  --frame-dark: #1a0b15;
+  --frame-mid: #5b1422;
+  --gold: #d9b84c;
+  --gold-dark: #6f5520;
+  --blood: #9e1025;
+  --bone: #d8d0ba;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  color: var(--bone);
+  background:
+    radial-gradient(circle at 50% 18%, #2c1538 0 18%, transparent 42%),
+    linear-gradient(180deg, #0b0610 0%, #050208 65%, #020104 100%);
+  font-family: "Press Start 2P", monospace;
+}
+
+.game-shell {
+  width: min(1120px, 98vw);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.game-title-header {
+  font-family: "Cinzel", serif;
+  font-size: clamp(20px, 4vw, 36px);
+  letter-spacing: 5px;
+  color: var(--gold);
+  text-align: center;
+  text-shadow:
+    3px 3px 0 #2d0710,
+    0 0 14px rgba(158, 16, 37, 0.85);
+}
+
+.game-container {
+  position: relative;
+  width: calc(var(--display-width) + 48px);
+  max-width: 98vw;
+  padding: 20px;
+  border: 4px solid var(--gold-dark);
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, var(--cabinet-light), var(--cabinet) 46%, #07030a),
+    var(--cabinet);
+  box-shadow:
+    0 0 0 4px #09030a,
+    0 0 0 8px var(--frame-mid),
+    0 22px 60px rgba(0, 0, 0, 0.8),
+    inset 0 0 24px rgba(0, 0, 0, 0.9);
+}
+
+.game-container::before,
+.game-container::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  width: 38px;
+  height: 10px;
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--blood);
+}
+
+.game-container::before {
+  left: 14px;
+}
+
+.game-container::after {
+  right: 14px;
+}
+
+.viewport-container {
+  position: relative;
+  width: var(--display-width);
+  max-width: calc(98vw - 48px);
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 3px solid #070309;
+  outline: 2px solid var(--gold);
+  background: #000;
+  box-shadow:
+    inset 0 0 28px rgba(0, 0, 0, 0.95),
+    0 0 18px rgba(217, 184, 76, 0.18);
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: #050208;
+}
+
+.crt-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.1)),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.28) 0,
+      rgba(0, 0, 0, 0.28) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  box-shadow: inset 0 0 46px rgba(0, 0, 0, 0.75);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+.controls-guide {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+  max-width: 98vw;
+  color: #a99eb0;
+  font-size: 8px;
+  line-height: 1.8;
+  text-align: center;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.key-cap {
+  display: inline-block;
+  min-width: 22px;
+  padding: 3px 5px;
+  border: 1px solid var(--gold-dark);
+  background: #160d1d;
+  color: var(--gold);
+  box-shadow: inset 0 -2px 0 #050208;
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 10px;
+  }
+
+  .game-container {
+    width: 98vw;
+    padding: 12px;
+  }
+
+  .viewport-container {
+    max-width: calc(98vw - 24px);
+  }
+
+  .game-title-header {
+    letter-spacing: 3px;
+  }
+
+  .controls-guide {
+    font-size: 7px;
+  }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vampire Hunt</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="game-shell">
+      <div class="game-container">
+        <div class="viewport-container">
+          <canvas id="gameCanvas"></canvas>
+          <div class="crt-overlay"></div>
+        </div>
+      </div>
+      <div class="controls-guide" aria-label="Controles">
+        <span><span class="key-cap">A/D</span> MOVE</span>
+        <span><span class="key-cap">X</span> JUMP</span>
+        <span><span class="key-cap">Z</span> WHIP</span>
+        <span><span class="key-cap">SPACE</span> START</span>
+      </div>
+    </div>
+
+    <!-- Carga de Scripts en estricto orden de dependencia -->
+    <script src="js/config.js"></script>
+    <script src="js/sprites.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/entities.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>
