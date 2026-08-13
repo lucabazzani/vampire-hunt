@@ -91,17 +91,41 @@ VH.ScreenManager = class {
 
   // --- LÓGICA Y GUARDADO DE TOP SCORES ---
 
+  // --- LÓGICA Y GUARDADO DEFENSIVO DE TOP SCORES ---
+
   triggerGameOver(finalScore) {
-    this.lastScore = finalScore;
-    const name = this.playerSlug.trim() || "HUNTER";
-    this.isNewTopScore = this.checkAndSaveScore(name, finalScore);
+    this.lastScore = finalScore || 0;
+    const name =
+      this.playerSlug &&
+      typeof this.playerSlug === "string" &&
+      this.playerSlug.trim().length > 0
+        ? this.playerSlug.trim()
+        : "HUNTER";
+
+    this.isNewTopScore = this.checkAndSaveScore(name, this.lastScore);
   }
 
   checkAndSaveScore(name, score) {
-    // 1. Cargar puntuaciones existentes o inicializar por defecto
-    let scores = JSON.parse(localStorage.getItem("vh_scores"));
+    // 1. Cargar puntuaciones de forma segura con bloque Try/Catch
+    let raw = localStorage.getItem("vh_scores");
+    let scores = null;
 
-    // 2. Comprobar si califica para el Top 5
+    try {
+      if (raw) scores = JSON.parse(raw);
+    } catch (e) {
+      scores = null;
+    }
+
+    // 2. Si scores no es un Array, asigna los valores por defecto
+    if (!Array.isArray(scores)) {
+      scores = [
+        { name: "MALAKOR", score: 5000 },
+        { name: "ALUCARD", score: 3500 },
+        { name: "SIMON", score: 2000 },
+      ];
+    }
+
+    // 3. Comprobar si califica para el Top 5
     const makesTop5 =
       scores.length < 5 || score > scores[scores.length - 1].score;
 
@@ -109,7 +133,14 @@ VH.ScreenManager = class {
       scores.push({ name: name, score: score });
       scores.sort((a, b) => b.score - a.score); // Ordenar de mayor a menor
       scores = scores.slice(0, 5); // Conservar solo los 5 mejores
-      localStorage.setItem("vh_scores", JSON.stringify(scores));
+
+      // Guardar en localStorage
+      try {
+        localStorage.setItem("vh_scores", JSON.stringify(scores));
+      } catch (e) {
+        console.warn("No se pudo guardar en localStorage:", e);
+      }
+
       this.topScores = scores; // Actualizar vista en memoria
     }
 
