@@ -1,0 +1,26 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #050208;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  color: white;
+}
+
+#gameCanvas {
+  width: 80vw;
+  max-width: 1280px;
+  max-height: 720px;
+  aspect-ratio: 16 / 9;
+  image-rendering: pixelated; /* Mantiene los píxeles 100% nítidos */
+  image-rendering: crisp-edges;
+  border: 4px solid #333;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
